@@ -1,0 +1,72 @@
+/**
+ * KodNest Premium Build System
+ * Design Tokens — Single source of truth. No raw values elsewhere.
+ * Color system: maximum 4 colors (background, text, accent, semantic success/warning).
+ */
+
+:root {
+  /* ─── COLOR SYSTEM (max 4 colors) ─── */
+  --kn-background: #F7F6F3;
+  --kn-text-primary: #111111;
+  --kn-accent: #8B0000;
+  /* Semantic: muted green (success), muted amber (warning) — count as one semantic family */
+  --kn-success: #4A6B52;
+  --kn-warning: #8B6914;
+
+  /* Muted text: same hue as primary, reduced emphasis (not a new color) */
+  --kn-text-secondary: #4A4A4A;
+  /* Borders: derived from primary only */
+  --kn-border-color: rgba(17, 17, 17, 0.1);
+  --kn-border-subtle: rgba(17, 17, 17, 0.06);
+
+  /* Aliases */
+  --kn-color-bg: var(--kn-background);
+  --kn-color-text: var(--kn-text-primary);
+  --kn-color-muted: var(--kn-text-secondary);
+  --kn-color-accent: var(--kn-accent);
+  --kn-color-success: var(--kn-success);
+  --kn-color-warning: var(--kn-warning);
+
+  /* ─── TYPOGRAPHY ─── */
+  --kn-font-heading: "Source Serif 4", Georgia, serif;
+  --kn-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Body: 16–18px, line-height 1.6–1.8 */
+  --kn-size-body: 17px;
+  --kn-size-body-small: 16px;
+  --kn-size-body-lead: 18px;
+  --kn-size-small: 14px; /* UI labels, captions — from scale-consistent set */
+  --kn-line-height-body: 1.7;
+  --kn-line-height-heading: 1.25;
+
+  /* Heading scale — large, confident, generous spacing */
+  --kn-size-h1: 2.25rem;
+  --kn-size-h2: 1.75rem;
+  --kn-size-h3: 1.25rem;
+
+  --kn-text-max-width: 720px;
+  --kn-letter-spacing-heading: -0.02em;
+
+  /* ─── SPACING SYSTEM (only: 8, 16, 24, 40, 64 px) ─── */
+  --kn-space-xs: 8px;
+  --kn-space-sm: 16px;
+  --kn-space-md: 24px;
+  --kn-space-lg: 40px;
+  --kn-space-xl: 64px;
+
+  /* ─── LAYOUT ─── */
+  --kn-workspace-ratio: 70%;
+  --kn-panel-ratio: 30%;
+  --kn-layout-gap: var(--kn-space-md);
+
+  /* ─── COMPONENTS ─── */
+  --kn-radius: 6px;
+  --kn-input-height: 44px;
+  --kn-button-height: 44px;
+  --kn-focus-ring: 0 0 0 2px rgba(139, 0, 0, 0.12);
+
+  /* Transitions: 150–200ms, ease-in-out, no bounce, no parallax */
+  --kn-transition-duration: 175ms;
+  --kn-transition-timing: ease-in-out;
+  --kn-transition: var(--kn-transition-duration) var(--kn-transition-timing);
+}

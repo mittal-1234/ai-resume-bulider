@@ -1,0 +1,63 @@
+/**
+ * KodNest Premium Build System
+ * Main entry — Import this file to apply the full design system.
+ */
+
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+
+/* Print Styles */
+@media print {
+
+    .kn-navbar,
+    .kn-btn,
+    .kn-card:not(.resume-container),
+    .kn-btn-group,
+    header:not(.resume-header),
+    footer,
+    p.kn-text-small,
+    .print-hide {
+        display: none !important;
+    }
+
+    body,
+    .kn-app,
+    .kn-main {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .kn-main {
+        display: block !important;
+    }
+
+    .resume-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        aspect-ratio: auto !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    h3 {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+}

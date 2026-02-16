@@ -1,0 +1,173 @@
+/**
+ * KodNest Premium Build System
+ * Layout Structure — Every page follows this pattern:
+ * [Top Bar] → [Context Header] → [Primary Workspace + Secondary Panel] → [Proof Footer]
+ */
+
+/* ─── App Shell ─── */
+.kn-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--kn-background);
+}
+
+/* ─── Top Bar ─── */
+.kn-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--kn-space-sm) var(--kn-space-lg);
+    border-bottom: 1px solid var(--kn-border-color);
+    background-color: var(--kn-background);
+    flex-shrink: 0;
+}
+
+.kn-top-bar__project {
+    font-family: var(--kn-font-body);
+    font-weight: 600;
+    font-size: var(--kn-size-body-small);
+    color: var(--kn-text-primary);
+}
+
+.kn-top-bar__progress {
+    font-family: var(--kn-font-body);
+    font-size: var(--kn-size-small);
+    color: var(--kn-text-secondary);
+}
+
+.kn-top-bar__status {
+    font-size: var(--kn-size-small);
+    padding: var(--kn-space-xs) var(--kn-space-sm);
+    border: 1px solid var(--kn-border-color);
+    border-radius: var(--kn-radius);
+    background-color: var(--kn-background);
+    color: var(--kn-text-secondary);
+}
+
+.kn-top-bar__status--not-started {
+    border-color: var(--kn-border-color);
+    color: var(--kn-text-secondary);
+}
+
+.kn-top-bar__status--in-progress {
+    border-color: var(--kn-accent);
+    color: var(--kn-accent);
+}
+
+.kn-top-bar__status--shipped {
+    border-color: var(--kn-success);
+    color: var(--kn-success);
+}
+
+/* ─── Context Header ─── */
+.kn-context-header {
+    padding: var(--kn-space-lg) var(--kn-space-lg) var(--kn-space-md);
+    flex-shrink: 0;
+}
+
+.kn-context-header h1 {
+    margin: 0 0 var(--kn-space-xs);
+}
+
+.kn-context-header__subtext {
+    font-size: var(--kn-size-body-small);
+    color: var(--kn-text-secondary);
+    max-width: var(--kn-text-max-width);
+}
+
+/* ─── Main Content Area (Workspace + Panel) ─── */
+.kn-main {
+    display: flex;
+    flex: 1;
+    gap: var(--kn-layout-gap);
+    padding: 0 var(--kn-space-lg) var(--kn-space-lg);
+    min-height: 0;
+}
+
+/* ─── Primary Workspace (70%) ─── */
+.kn-workspace {
+    flex: 0 0 var(--kn-workspace-ratio);
+    min-width: 0;
+}
+
+/* ─── Secondary Panel (30%) ─── */
+.kn-panel {
+    flex: 0 0 var(--kn-panel-ratio);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kn-space-md);
+}
+
+.kn-panel__section {
+    padding: var(--kn-space-md);
+    border: 1px solid var(--kn-border-color);
+    border-radius: var(--kn-radius);
+    background-color: var(--kn-background);
+}
+
+.kn-panel__title {
+    font-family: var(--kn-font-body);
+    font-weight: 600;
+    font-size: var(--kn-size-small);
+    margin: 0 0 var(--kn-space-xs);
+    color: var(--kn-text-primary);
+}
+
+.kn-panel__text {
+    font-size: var(--kn-size-small);
+    color: var(--kn-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ─── Proof Footer (persistent bottom) ─── */
+.kn-proof-footer {
+    margin-top: auto;
+    padding: var(--kn-space-md) var(--kn-space-lg);
+    border-top: 1px solid var(--kn-border-color);
+    background-color: var(--kn-background);
+    flex-shrink: 0;
+}
+
+.kn-proof-footer__title {
+    font-family: var(--kn-font-body);
+    font-weight: 600;
+    font-size: var(--kn-size-small);
+    margin: 0 0 var(--kn-space-sm);
+    color: var(--kn-text-primary);
+}
+
+.kn-proof-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kn-space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kn-proof-checklist__item {
+    display: flex;
+    align-items: center;
+    gap: var(--kn-space-xs);
+    font-size: var(--kn-size-small);
+    color: var(--kn-text-secondary);
+}
+
+/* Each checkbox requires user proof input: slot for link or short input */
+.kn-proof-checklist__proof {
+    margin-left: var(--kn-space-xs);
+    font-size: var(--kn-size-small);
+    color: var(--kn-text-primary);
+}
+
+.kn-proof-checklist__item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--kn-accent);
+    cursor: pointer;
+    margin: 0;
+    flex-shrink: 0;
+}
